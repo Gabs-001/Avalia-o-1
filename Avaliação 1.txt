@@ -1,0 +1,45 @@
+'''
+Avaliação 1
+Antonio Henrique
+Gabriel Morais
+
+'''
+
+#Validação para saber se realmente é um número
+def validacao():
+  x = input("Coloque o preço de fábrica: ".strip())
+  try:
+         float(x)
+  except ValueError:
+         return False 
+  return x
+  
+#Função principal
+def custo():
+
+  custo_fabrica = float(validacao())
+
+  if custo_fabrica == False:
+    print("Coloque apenas números!")
+    return
+  else:
+
+#Cálculos
+    distribuidor = 0.08
+
+    valor_distribuidor = custo_fabrica * distribuidor
+
+    imposto = 0.2
+
+    valor_imposto = custo_fabrica * imposto
+
+    custo_consumidor = custo_fabrica + valor_distribuidor + valor_imposto
+
+
+#Valores de saída
+    print(f"\nValor do custo de Fábrica: R$:{custo_fabrica:.2f}\n")
+    print(f"Valor do imposto: R$:{valor_imposto:.2f}\n")
+    print(f"Valor da porcentagem do distribuidor: R$:{valor_distribuidor:.2f}\n")
+    print(f"Custo do consumidor: R$:{custo_consumidor:.2f}")
+
+custo()
